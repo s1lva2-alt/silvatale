@@ -45,7 +45,7 @@ let gone = false;
 async function check(note) {
   try {
     const { link, at, sig } = JSON.parse(note), raw = Uint8Array.from(atob(sig), q => q.charCodeAt(0));
-    if (gone || !/^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/.test(link) || !await crypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, await key, raw, text(link + ' ' + at))) return;
+    if (gone || !/^https:\/\/[a-z0-9-]+(\.trycloudflare\.com|(\.app)?\.lhr\.life)$/.test(link) || !await crypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, await key, raw, text(link + ' ' + at))) return;
     if ((await fetch(link + '/ok', { cache: 'no-store' })).ok && !gone) { gone = true; location.replace(link); }
   } catch (e) { /* that address is asleep */ }
 }
